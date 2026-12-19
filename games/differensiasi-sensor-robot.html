@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Differensiasi Sensor Robot · Media Ajar Robot AMR</title>
+  <meta name="description" content="Game kuis untuk membedakan sensor robot AMR: LiDAR, kamera kedalaman, ultrasonik, IMU, rotary encoder, bumper, mikrofon, dan BMS.">
+  <link rel="icon" href="../assets/kura-bot.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f8fb; --surface: #ffffff; --line: #dbe3ee; --text: #0f172a; --muted: #5b6b82;
+      --accent: #2563eb; --accent-strong: #1d4ed8; --accent-soft: #e8efff; --cyan: #06b6d4;
+      --ok: #047857; --ok-soft: #e6f6ef; --bad: #b91c1c; --bad-soft: #fdeceb;
+      --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; font: 400 16px/1.65 var(--font-body); color: var(--text); background-color: var(--bg);
+      background-image: linear-gradient(rgba(219,227,238,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(219,227,238,.7) 1px, transparent 1px);
+      background-size: 48px 48px; background-attachment: fixed;
+    }
+    a { color: var(--accent); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+    .top { background: rgba(255,255,255,.9); border-bottom: 1px solid var(--line); }
+    .top__in { max-width: 760px; margin: 0 auto; padding: 0 20px; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 15px; text-decoration: none; }
+    .tag { font: 500 12px var(--font-mono); letter-spacing: .06em; color: var(--accent); text-transform: uppercase; }
+    main { max-width: 760px; margin: 0 auto; padding: 28px 20px 48px; }
+    h1, h2 { font-family: var(--font-display); line-height: 1.2; margin: 0; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; box-shadow: 0 12px 28px -14px rgba(37,99,235,.25), 0 1px 2px rgba(15,23,42,.05); }
+    .eyebrow { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+    .lead { color: var(--muted); margin: 10px 0 0; }
+    .levels { list-style: none; margin: 22px 0; padding: 0; display: grid; gap: 10px; }
+    .levels li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+    .levels b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--accent); color: #fff; font: 700 17px var(--font-display); }
+    .levels span { display: block; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: #fff; font: 700 16px var(--font-body); cursor: pointer; text-decoration: none; transition: background .2s, transform .2s var(--ease); }
+    .btn:hover { background: var(--accent-strong); transform: translateY(-1px); }
+    .btn--ghost { background: var(--surface); color: var(--text); border-color: var(--line); }
+    .btn--ghost:hover { background: var(--surface); color: var(--accent); border-color: var(--accent); }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .best { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+
+    .hud { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .hud__lv { font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+    .hud__score { font: 700 15px var(--font-display); white-space: nowrap; }
+    .bar { height: 8px; border-radius: 99px; background: var(--accent-soft); overflow: hidden; margin-bottom: 22px; }
+    .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--cyan)); border-radius: 99px; transition: width .4s var(--ease); }
+    .q { font: 600 20px/1.45 var(--font-display); margin: 0 0 18px; }
+    .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opt { display: flex; align-items: center; gap: 12px; text-align: left; min-height: 64px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: 600 15px/1.35 var(--font-body); cursor: pointer; transition: border-color .2s, background .2s, transform .2s var(--ease); }
+    .opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+    .opt:disabled { cursor: default; }
+    .opt svg { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .opt kbd { margin-left: auto; font: 500 11px var(--font-mono); color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+    .opt.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+    .opt.is-bad { border-color: var(--bad); background: var(--bad-soft); }
+    .opt .mark { margin-left: auto; font: 700 12px var(--font-body); }
+    .opt.is-ok .mark { color: var(--ok); } .opt.is-bad .mark { color: var(--bad); }
+    .opt.is-dim { opacity: .55; }
+    .sortcard { display: flex; align-items: center; gap: 16px; padding: 18px; border: 1.5px dashed var(--accent); border-radius: 14px; background: var(--accent-soft); margin-bottom: 14px; }
+    .sortcard svg { width: 44px; height: 44px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .sortcard b { font: 700 20px var(--font-display); }
+    .buckets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .bucket { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .bucket small { display: block; color: var(--muted); font: 500 13px/1.4 var(--font-body); }
+    .fb { margin-top: 18px; padding: 14px 16px; border-radius: 12px; border-left: 5px solid var(--ok); background: var(--ok-soft); }
+    .fb.is-bad { border-left-color: var(--bad); background: var(--bad-soft); }
+    .fb strong { display: block; margin-bottom: 2px; }
+    .fb p { margin: 0; font-size: 15px; }
+    .fb .btn { margin-top: 12px; }
+
+    .score-big { font: 700 56px/1 var(--font-display); color: var(--accent); margin: 8px 0 4px; }
+    .score-big small { font-size: 22px; color: var(--muted); }
+    .rating { font: 600 20px var(--font-display); margin: 0; }
+    .lv-res { list-style: none; margin: 20px 0; padding: 0; display: grid; gap: 8px; }
+    .lv-res li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-size: 15px; }
+    .miss { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .miss li { padding: 12px 14px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; font-size: 15px; }
+    footer { max-width: 760px; margin: 0 auto; padding: 0 20px 36px; color: var(--muted); font-size: 13px; }
+    .hidden { display: none !important; }
+    @media (max-width: 560px) { .card { padding: 20px; } .opts, .buckets { grid-template-columns: 1fr; } .opt kbd { display: none; } .q { font-size: 18px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="top__in">
+    <a class="back" href="../index.html#unduhan">← Media Ajar Robot AMR</a>
+    <span class="tag">Bab 01 · Game</span>
+  </div></header>
+
+  <main>
+    <section class="card" id="screen" aria-live="polite"></section>
+  </main>
+
+  <footer>Dikembangkan oleh SMK Telkom Jakarta · Didukung Program Bantuan PjBL Tahap 2 Kemendikdasmen. Sensor yang dibahas mengikuti infografis Spesifikasi Robot AMR.</footer>
+
+  <script>
+  (function () {
+    /* ---------- data ---------- */
+    var ICON = {
+      lidar: '<circle cx="12" cy="12" r="2.5"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a4.6 4.6 0 0 0 0 7M15.5 8.5a4.6 4.6 0 0 1 0 7"/>',
+      depth: '<rect x="3" y="7" width="18" height="11" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M8 7l1.2-2h5.6L16 7"/>',
+      ultra: '<path d="M4 10v4h3l4 3V7l-4 3H4z"/><path d="M14.5 9a4 4 0 0 1 0 6M17 6.5a8 8 0 0 1 0 11"/>',
+      imu: '<path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/>',
+      enc: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/>',
+      bumper: '<rect x="3" y="14" width="18" height="5" rx="2.5"/><path d="M12 3v7M9 8l3 3 3-3"/>',
+      mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
+      bms: '<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M8 10v4M12 10v4"/>'
+    };
+    var S = {
+      lidar: 'LiDAR', depth: 'Kamera kedalaman (depth camera)', ultra: 'Sensor ultrasonik', imu: 'IMU',
+      enc: 'Rotary encoder', bumper: 'Bumper sensor', mic: 'Modul AI Voice (mikrofon)', bms: 'BMS (pemantau baterai)'
+    };
+
+    var LEVELS = [
+      { judul: 'Kenali Sensor', petunjuk: 'Baca ciri-cirinya, lalu pilih sensor yang tepat.', type: 'choice', items: [
+        { q: 'Memancarkan laser yang berputar lalu menghitung jarak ke dinding dan rintangan. Hasilnya dipakai untuk membuat peta (SLAM).', a: 'lidar', o: ['lidar', 'depth', 'imu', 'enc'],
+          why: 'LiDAR mengukur jarak dengan laser ke banyak titik di sekitar robot, sehingga cocok untuk membuat peta dan menghindari rintangan.' },
+        { q: 'Menghitung putaran roda. Dari angka ini robot memperkirakan jarak tempuh dan kecepatannya.', a: 'enc', o: ['enc', 'imu', 'lidar', 'bumper'],
+          why: 'Rotary encoder membaca putaran poros motor atau roda. Itulah dasar odometri robot.' },
+        { q: 'Mengukur percepatan dan kecepatan putar, sehingga robot tahu apakah ia miring atau sedang berbelok.', a: 'imu', o: ['imu', 'enc', 'ultra', 'mic'],
+          why: 'IMU (Inertial Measurement Unit) berisi akselerometer dan giroskop yang merasakan gerak serta orientasi tubuh robot.' },
+        { q: 'Berupa saklar di bodi depan robot. Begitu menyentuh benda, robot langsung berhenti darurat.', a: 'bumper', o: ['bumper', 'ultra', 'lidar', 'bms'],
+          why: 'Bumper sensor bekerja saat terjadi kontak fisik. Ia menjadi lapisan keselamatan terakhir bersama emergency stop.' },
+        { q: 'Menghasilkan gambar sekaligus jarak tiap titik, sehingga robot bisa mengenali bentuk 3D benda di depannya.', a: 'depth', o: ['depth', 'lidar', 'imu', 'mic'],
+          why: 'Kamera kedalaman memberi informasi jarak pada setiap piksel, berguna untuk mengenali dan mengambil objek.' },
+        { q: 'Mengirim bunyi berfrekuensi tinggi lalu menghitung waktu pantulannya. Murah dan cocok untuk jarak dekat.', a: 'ultra', o: ['ultra', 'lidar', 'bumper', 'enc'],
+          why: 'Sensor ultrasonik memakai gelombang suara. Harganya murah dan jangkauannya pendek.' },
+        { q: 'Menangkap suara supaya robot bisa menerima perintah lisan dan menjawab lewat audio.', a: 'mic', o: ['mic', 'depth', 'imu', 'bms'],
+          why: 'Modul AI Voice memakai mikrofon untuk perintah suara, lalu memberi respons audio.' },
+        { q: 'Memantau tegangan dan arus baterai agar robot tahu sisa daya dan sel baterai terlindungi dari kondisi berbahaya.', a: 'bms', o: ['bms', 'imu', 'enc', 'bumper'],
+          why: 'BMS (Battery Management System) memantau dan melindungi sel baterai sekaligus melaporkan kondisi dayanya.' }
+      ] },
+      { judul: 'Pilah Sensor', petunjuk: 'Tentukan: sensor ini mengukur kondisi robot sendiri (dalam) atau lingkungan di sekitar robot (luar)?', type: 'sort', items: [
+        { s: 'enc', a: 'dalam', why: 'Encoder mengukur putaran roda milik robot sendiri.' },
+        { s: 'imu', a: 'dalam', why: 'IMU mengukur gerak dan kemiringan tubuh robot sendiri.' },
+        { s: 'bms', a: 'dalam', why: 'BMS mengukur kondisi baterai robot sendiri.' },
+        { s: 'lidar', a: 'luar', why: 'LiDAR mengukur jarak ke benda-benda di sekitar robot.' },
+        { s: 'depth', a: 'luar', why: 'Kamera kedalaman melihat bentuk dan jarak benda di luar robot.' },
+        { s: 'ultra', a: 'luar', why: 'Ultrasonik mengukur jarak ke benda di sekitar lewat pantulan bunyi.' },
+        { s: 'bumper', a: 'luar', why: 'Bumper merasakan sentuhan dengan benda di lingkungan. Ia termasuk sensor kontak.' },
+        { s: 'mic', a: 'luar', why: 'Mikrofon menangkap suara dari lingkungan sekitar.' }
+      ] },
+      { judul: 'Beda yang Mirip', petunjuk: 'Sensornya mirip-mirip. Pilih yang paling tepat untuk situasinya.', type: 'choice', items: [
+        { q: 'Robot butuh peta 2D seluruh ruangan, dengan jangkauan jauh dan hasil akurat. Sensor mana yang paling tepat?', a: 'lidar', o: ['lidar', 'ultra', 'bumper'],
+          why: 'LiDAR menjangkau jauh dan rapat. Ultrasonik berjangkauan pendek dengan sudut lebar, sedangkan bumper hanya bekerja saat sudah menyentuh.' },
+        { q: 'Robot kecil hanya perlu tahu ada penghalang dalam jarak sekitar satu meter di depannya, dengan anggaran sangat terbatas.', a: 'ultra', o: ['ultra', 'lidar', 'depth'],
+          why: 'Untuk jarak dekat dan biaya rendah, ultrasonik sudah cukup. LiDAR dan kamera kedalaman lebih mahal dari kebutuhan ini.' },
+        { q: 'Roda berputar tetapi robot tidak maju karena lantai licin (roda selip). Encoder tetap menghitung putaran. Sensor mana yang membantu mengungkap selip itu?', a: 'imu', o: ['imu', 'enc', 'bumper'],
+          why: 'Encoder hanya tahu rodanya berputar. IMU merasakan gerak tubuh robot yang sebenarnya, jadi ketidakcocokan keduanya menandakan selip.' },
+        { q: 'Lengan robot harus mengambil kardus di rak. Robot perlu mengenali bentuk 3D kardus dan jaraknya.', a: 'depth', o: ['depth', 'ultra', 'enc'],
+          why: 'Kamera kedalaman memberi bentuk sekaligus jarak. Ultrasonik tidak memberi bentuk, dan encoder tidak melihat lingkungan.' },
+        { q: 'Dinding kaca bening sering tidak terbaca oleh sensor laser atau inframerah. Sensor murah mana yang pantulan bunyinya umumnya masih mendeteksi kaca?', a: 'ultra', o: ['ultra', 'depth', 'enc'],
+          why: 'Bunyi memantul dari kaca, sedangkan laser dan inframerah dapat menembusnya. Karena itu ultrasonik sering dipakai melengkapi LiDAR.' },
+        { q: 'Setelah berjalan lurus 20 meter, robot lama-lama melenceng karena kesalahan kecil sensor gerak menumpuk. Sensor mana yang memberi acuan posisi terhadap dinding sekitar untuk mengoreksinya?', a: 'lidar', o: ['lidar', 'imu', 'enc'],
+          why: 'Encoder dan IMU hanya mengukur gerak sendiri, sehingga kesalahannya menumpuk (drift). LiDAR mencocokkan posisi dengan bentuk ruangan.' }
+      ] }
+    ];
+    var PER_Q = 10;
+    var TOTAL = LEVELS.reduce(function (n, l) { return n + l.items.length; }, 0);
+
+    /* ---------- util ---------- */
+    var el = document.getElementById('screen');
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function icon(id) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[id] + '</svg>'; }
+    function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function getBest() { try { return Number(localStorage.getItem('amr-sensor-best')) || 0; } catch (e) { return 0; } }
+    function setBest(v) { try { localStorage.setItem('amr-sensor-best', String(v)); } catch (e) {} }
+
+    var st;
+    function reset() {
+      st = { lv: 0, i: 0, score: 0, answered: false, done: [], miss: [], order: null };
+      LEVELS.forEach(function (l, n) { st.done[n] = { ok: 0, total: l.items.length }; });
+    }
+
+    /* ---------- layar ---------- */
+    function start() {
+      reset();
+      var best = getBest();
+      el.innerHTML =
+        '<p class="eyebrow">Bab 01 · Embedded System &amp; ROS</p>' +
+        '<h1>Differensiasi Sensor Robot</h1>' +
+        '<p class="lead">Robot AMR memakai banyak sensor, dan tiap sensor punya tugas berbeda. Uji seberapa baik kamu membedakannya. Ada ' + TOTAL + ' soal dalam 3 level, tanpa batas waktu.</p>' +
+        '<ol class="levels">' + LEVELS.map(function (l, n) { return '<li><b>' + (n + 1) + '</b><div><strong>' + esc(l.judul) + '</strong><span>' + esc(l.petunjuk) + '</span></div></li>'; }).join('') + '</ol>' +
+        '<div class="row"><button class="btn" id="go" type="button">Mulai main</button></div>' +
+        (best ? '<p class="best">Skor terbaik di perangkat ini: <strong>' + best + '</strong> dari ' + TOTAL * PER_Q + '</p>' : '');
+      document.getElementById('go').addEventListener('click', function () { nextQuestion(true); });
+    }
+
+    function hud() {
+      var done = 0, n;
+      for (n = 0; n < st.lv; n++) done += LEVELS[n].items.length;
+      done += st.i;
+      return '<div class="hud"><span class="hud__lv">Level ' + (st.lv + 1) + ' · ' + esc(LEVELS[st.lv].judul) + ' · soal ' + (st.i + 1) + '/' + LEVELS[st.lv].items.length + '</span><span class="hud__score">Skor ' + st.score + '</span></div>' +
+        '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + TOTAL + '" aria-valuenow="' + done + '"><i style="width:' + Math.round(done / TOTAL * 100) + '%"></i></div>';
+    }
+
+    function nextQuestion(first) {
+      if (!first) {
+        st.i++;
+        if (st.i >= LEVELS[st.lv].items.length) { st.lv++; st.i = 0; st.order = null; }
+        if (st.lv >= LEVELS.length) return finish();
+      }
+      if (!st.order) st.order = shuffle(LEVELS[st.lv].items.map(function (_, k) { return k; }));
+      st.answered = false;
+      var L = LEVELS[st.lv], it = L.items[st.order[st.i]];
+      if (L.type === 'choice') {
+        var opts = shuffle(it.o);
+        el.innerHTML = hud() + '<p class="q">' + esc(it.q) + '</p><div class="opts" id="opts">' +
+          opts.map(function (k, n) { return '<button type="button" class="opt" data-k="' + k + '">' + icon(k) + '<span>' + esc(S[k]) + '</span><kbd>' + (n + 1) + '</kbd></button>'; }).join('') +
+          '</div><div id="fb"></div>';
+        el.querySelectorAll('.opt').forEach(function (b) { b.addEventListener('click', function () { answerChoice(b.dataset.k, it, L); }); });
+      } else {
+        el.innerHTML = hud() + '<p class="q">' + esc(L.petunjuk) + '</p>' +
+          '<div class="sortcard">' + icon(it.s) + '<b>' + esc(S[it.s]) + '</b></div>' +
+          '<div class="buckets" id="opts">' +
+          '<button type="button" class="opt bucket" data-k="dalam"><span>Sensor DALAM<small>mengukur kondisi robot sendiri</small></span></button>' +
+          '<button type="button" class="opt bucket" data-k="luar"><span>Sensor LUAR<small>mengukur lingkungan sekitar</small></span></button>' +
+          '</div><div id="fb"></div>';
+        el.querySelectorAll('.opt').forEach(function (b) { b.addEventListener('click', function () { answerSort(b.dataset.k, it, L); }); });
+      }
+      var q = el.querySelector('.q, .sortcard'); if (q) { q.setAttribute('tabindex', '-1'); }
+    }
+
+    function feedback(ok, text, it) {
+      var fb = document.getElementById('fb');
+      var last = st.lv === LEVELS.length - 1 && st.i === LEVELS[st.lv].items.length - 1;
+      fb.innerHTML = '<div class="fb' + (ok ? '' : ' is-bad') + '"><strong>' + (ok ? 'Benar! +' + PER_Q : 'Kurang tepat.') + '</strong><p>' + esc(text) + '</p>' +
+        '<button type="button" class="btn" id="next">' + (last ? 'Lihat hasil' : 'Lanjut') + '</button></div>';
+      var nb = document.getElementById('next');
+      nb.addEventListener('click', function () { nextQuestion(false); });
+      nb.focus();
+    }
+    function record(ok, it, label) {
+      if (ok) { st.score += PER_Q; st.done[st.lv].ok++; } else { st.miss.push({ judul: label, why: it.why }); }
+    }
+    function lock(correctKey, pickedKey) {
+      el.querySelectorAll('.opt').forEach(function (b) {
+        b.disabled = true;
+        var k = b.dataset.k, mark = '';
+        if (k === correctKey) { b.classList.add('is-ok'); mark = '<span class="mark">✔ Benar</span>'; }
+        else if (k === pickedKey) { b.classList.add('is-bad'); mark = '<span class="mark">✘ Pilihanmu</span>'; }
+        else b.classList.add('is-dim');
+        var kb = b.querySelector('kbd'); if (kb) kb.remove();
+        b.insertAdjacentHTML('beforeend', mark);
+      });
+    }
+    function answerChoice(k, it, L) {
+      if (st.answered) return; st.answered = true;
+      var ok = k === it.a; lock(it.a, k); record(ok, it, it.q.length > 60 ? S[it.a] + ': ' + it.q.slice(0, 60) + '…' : S[it.a]);
+      feedback(ok, (ok ? '' : 'Jawaban yang tepat: ' + S[it.a] + '. ') + it.why, it);
+    }
+    function answerSort(k, it, L) {
+      if (st.answered) return; st.answered = true;
+      var ok = k === it.a; lock(it.a, k); record(ok, it, S[it.s] + ' termasuk sensor ' + it.a.toUpperCase());
+      feedback(ok, (ok ? '' : S[it.s] + ' termasuk sensor ' + it.a.toUpperCase() + '. ') + it.why, it);
+    }
+
+    function finish() {
+      var max = TOTAL * PER_Q, pct = st.score / max, prev = getBest();
+      var rating = pct >= .9 ? 'Ahli sensor!' : pct >= .7 ? 'Teknisi handal' : pct >= .5 ? 'Calon teknisi' : 'Ayo coba lagi, kamu pasti bisa';
+      var newBest = st.score > prev; if (newBest) setBest(st.score);
+      el.innerHTML =
+        '<p class="eyebrow">Hasil</p><p class="rating">' + rating + '</p>' +
+        '<div class="score-big">' + st.score + '<small> / ' + max + '</small></div>' +
+        (newBest ? '<p class="best" style="margin:0 0 4px">Skor terbaik baru di perangkat ini.</p>' : '') +
+        '<ul class="lv-res">' + LEVELS.map(function (l, n) { return '<li><span>Level ' + (n + 1) + ' · ' + esc(l.judul) + '</span><strong>' + st.done[n].ok + ' / ' + st.done[n].total + ' benar</strong></li>'; }).join('') + '</ul>' +
+        (st.miss.length ? '<h2 style="font-size:18px">Yang perlu diulang</h2><ul class="miss">' + st.miss.map(function (m) { return '<li><strong>' + esc(m.judul) + '</strong><br>' + esc(m.why) + '</li>'; }).join('') + '</ul>' : '<p>Semua jawabanmu benar. Hebat!</p>') +
+        '<div class="row"><button class="btn" id="again" type="button">Main lagi</button><a class="btn btn--ghost" href="../index.html#unduhan">Kembali ke Media Ajar</a></div>';
+      document.getElementById('again').addEventListener('click', start);
+      window.scrollTo({ top: 0 });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var opts = el.querySelectorAll('#opts .opt');
+      if (!opts.length || st.answered) return;
+      var n = Number(e.key);
+      if (n >= 1 && n <= opts.length && !opts[n - 1].classList.contains('bucket')) opts[n - 1].click();
+    });
+
+    start();
+  })();
+  </script>
+</body>
+</html>

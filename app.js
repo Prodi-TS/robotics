@@ -139,7 +139,7 @@
       ? `<iframe src="${esc(v.url)}#view=FitH" title="${esc(f.nama)}"></iframe>`
       : v.kind === 'img'
         ? `<img src="${esc(v.url)}" alt="${esc(f.nama)}">`
-        : `<video src="${esc(v.url)}" controls autoplay></video>`;
+        : `<video src="${esc(v.url)}" controls autoplay playsinline></video>`;
     viewer.showModal();
   });
   if (viewer) {

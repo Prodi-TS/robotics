@@ -56,6 +56,8 @@ window.LAPORAN = [];
   File sumber yang bisa diunduh.
   bab: '01'–'05', atau 'umum'
   jenis: 'ZIP' | 'PDF' | 'VIDEO' | 'DATA' | 'KODE'
+  Tombol "Lihat" muncul otomatis untuk PDF, gambar, dan video. Untuk file lain (mis. ZIP),
+  isi `lihat` dengan alamat yang bisa dibuka di browser, misalnya halaman repo GitHub-nya.
   Contoh:
   { nama: 'Modul Bab 1 Embedded System', bab: '01', jenis: 'PDF', ukuran: '4 MB', versi: 'v1.0', url: 'files/modul-bab1.pdf' },
 */
@@ -67,6 +69,7 @@ window.FILES = [
     ukuran: '',
     versi: 'terbaru',
     url: 'https://github.com/Prodi-TS/camvision/archive/refs/heads/main.zip',
+    lihat: 'https://github.com/Prodi-TS/camvision',
   },
   {
     nama: 'Petunjuk memakai web Lab Maya Penglihatan Robot di sekolah Anda',

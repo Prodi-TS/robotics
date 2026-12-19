@@ -111,6 +111,20 @@
     </div>
   </footer>
 
+  <dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+    <div class="viewer__bar">
+      <h3 id="viewerTitle">Pratinjau</h3>
+      <div class="viewer__actions">
+        <a class="btn btn--ghost btn--sm" id="viewerOpen" href="#" target="_blank" rel="noopener">Buka di tab baru</a>
+        <a class="btn btn--sm" id="viewerDownload" href="#" download>Unduh</a>
+        <button type="button" class="viewer__close" id="viewerClose" aria-label="Tutup pratinjau">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="viewer__body" id="viewerBody"></div>
+  </dialog>
+
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>

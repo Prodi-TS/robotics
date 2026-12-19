@@ -102,8 +102,50 @@
       <li class="file"><span class="file__type">${esc(f.jenis)}</span>
         <span class="file__name">${esc(f.nama)}<span class="file__sub">${f.bab === 'umum' ? 'Umum' : `Bab ${esc(f.bab)} · ${esc(babJudul(f.bab))}`}${f.versi ? ` · ${esc(f.versi)}` : ''}</span></span>
         <span class="file__size">${esc(f.ukuran || '')}</span>
-        <a class="btn btn--ghost btn--sm" href="${esc(f.url)}" download aria-label="Unduh ${esc(f.nama)}">Unduh</a>
+        <span class="file__actions">
+          ${viewTarget(f) ? `<button type="button" class="btn btn--ghost btn--sm" data-view="${FILES.indexOf(f)}" aria-label="Lihat ${esc(f.nama)}">Lihat</button>` : ''}
+          <a class="btn btn--sm" href="${esc(f.url)}" download aria-label="Unduh ${esc(f.nama)}">Unduh</a>
+        </span>
       </li>`).join('');
+  }
+
+  /* ---------- lihat file tanpa mengunduh ---------- */
+  // PDF, gambar, dan video dibuka di jendela pratinjau; yang lain (mis. ZIP dari GitHub) dibuka di tab baru lewat `lihat`.
+  function viewTarget(f) {
+    if (f.lihat) return { kind: 'link', url: f.lihat };
+    const u = String(f.url || '').toLowerCase().split('?')[0];
+    if (u.endsWith('.pdf')) return { kind: 'pdf', url: f.url };
+    if (/\.(png|jpe?g|webp|gif|svg)$/.test(u)) return { kind: 'img', url: f.url };
+    if (/\.(mp4|webm)$/.test(u)) return { kind: 'video', url: f.url };
+    return null;
+  }
+  const viewer = document.getElementById('viewer');
+  const viewerBody = document.getElementById('viewerBody');
+  const viewerTitle = document.getElementById('viewerTitle');
+  const viewerOpen = document.getElementById('viewerOpen');
+  const viewerDownload = document.getElementById('viewerDownload');
+  const smallScreen = () => window.matchMedia('(max-width: 639px)').matches;
+  fileList.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-view]');
+    if (!btn) return;
+    const f = FILES[Number(btn.dataset.view)];
+    const v = viewTarget(f);
+    // Tautan luar, atau PDF di HP (browser HP sering tidak bisa menampilkan PDF di dalam halaman): buka tab baru.
+    if (v.kind === 'link' || (v.kind === 'pdf' && smallScreen()) || !viewer.showModal) { window.open(v.url, '_blank', 'noopener'); return; }
+    viewerTitle.textContent = f.nama;
+    viewerOpen.href = v.url;
+    viewerDownload.href = f.url;
+    viewerBody.innerHTML = v.kind === 'pdf'
+      ? `<iframe src="${esc(v.url)}#view=FitH" title="${esc(f.nama)}"></iframe>`
+      : v.kind === 'img'
+        ? `<img src="${esc(v.url)}" alt="${esc(f.nama)}">`
+        : `<video src="${esc(v.url)}" controls autoplay></video>`;
+    viewer.showModal();
+  });
+  if (viewer) {
+    viewer.addEventListener('close', () => { viewerBody.innerHTML = ''; });
+    viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+    document.getElementById('viewerClose').addEventListener('click', () => viewer.close());
   }
   makeFilter(document.getElementById('fileFilter'),
     [{ v: 'semua', label: 'Semua', n: FILES.length }].concat(BAB.map((b) => ({ v: b.no, label: `Bab ${b.no}`, n: FILES.filter((f) => f.bab === b.no).length }))),

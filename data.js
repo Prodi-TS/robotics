@@ -1,0 +1,71 @@
+/*
+  ISI WEB — ubah file ini untuk menambah bab, laporan, atau file unduhan.
+  Tampilan tidak perlu diubah.
+*/
+
+// 5 bab utama. Isi `url` jika bab sudah punya web; kosongkan ('') jika belum.
+window.BAB = [
+  {
+    no: '01',
+    judul: 'Embedded System & ROS',
+    ringkas: 'Mikrokontroler, sensor, dan dasar ROS 2: node, topic, dan message.',
+    ikon: 'chip',
+    url: '',
+  },
+  {
+    no: '02',
+    judul: 'Navigasi Otonom & Pemetaan Lingkungan',
+    ringkas: 'Robot membuat peta ruangan dan bergerak sendiri menuju tujuan.',
+    ikon: 'map',
+    url: '',
+  },
+  {
+    no: '03',
+    judul: 'Computer Vision',
+    ringkas: 'Kamera, olah gambar, deteksi objek, pengujian, dan analisis penglihatan robot.',
+    ikon: 'eye',
+    url: 'https://prodi-ts.github.io/camvision/',
+  },
+  {
+    no: '04',
+    judul: 'Arm Robot & Object Handling',
+    ringkas: 'Lengan robot mengambil, memindahkan, dan meletakkan benda.',
+    ikon: 'arm',
+    url: '',
+  },
+  {
+    no: '05',
+    judul: 'Integrasi dan Optimasi Sistem Robot',
+    ringkas: 'Menggabungkan semua bagian menjadi satu robot AMR yang bekerja utuh.',
+    ikon: 'gear',
+    url: '',
+  },
+];
+
+/*
+  Laporan kegiatan bantuan (dari SMK Telkom Jakarta).
+  jenis: 'foto' | 'infografis' | 'video'
+  file: taruh gambar/video di folder assets/laporan/ lalu tulis jalurnya, mis. 'assets/laporan/serah-terima.jpg'
+  video: boleh juga tautan YouTube di `url`.
+  Contoh:
+  { jenis: 'foto', judul: 'Serah terima unit robot', tanggal: '2026-12-10', file: 'assets/laporan/serah-terima.jpg', ket: 'Penyerahan 5 unit AMR ke Lab TJKT.' },
+*/
+window.LAPORAN = [];
+
+/*
+  File sumber yang bisa diunduh.
+  bab: '01'–'05', atau 'umum'
+  jenis: 'ZIP' | 'PDF' | 'VIDEO' | 'DATA' | 'KODE'
+  Contoh:
+  { nama: 'Modul Bab 1 Embedded System', bab: '01', jenis: 'PDF', ukuran: '4 MB', versi: 'v1.0', url: 'files/modul-bab1.pdf' },
+*/
+window.FILES = [
+  {
+    nama: 'Kode sumber web Lab Maya Penglihatan Robot',
+    bab: '03',
+    jenis: 'ZIP',
+    ukuran: '',
+    versi: 'terbaru',
+    url: 'https://github.com/Prodi-TS/camvision/archive/refs/heads/main.zip',
+  },
+];

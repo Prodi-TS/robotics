@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media Ajar Robot AMR · SMK Telkom Jakarta</title>
+  <meta name="description" content="Media ajar robot AMR Prodi TJKT SMK Telkom Jakarta: 5 bab, laporan kegiatan, dan file sumber.">
+  <link rel="icon" href="assets/kura-bot.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#bab">Langsung ke daftar bab</a>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="#top" aria-label="Media Ajar Robot AMR, ke atas">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span>Media Ajar Robot AMR</span>
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Buka menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav__menu" id="navMenu" aria-label="Menu utama">
+        <a href="#bab">5 Bab</a>
+        <a href="#laporan">Laporan Kegiatan</a>
+        <a href="#unduhan">Unduh File</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero__text">
+        <p class="eyebrow reveal-load" style="--d:0">SMK TELKOM JAKARTA · PRODI TJKT</p>
+        <h1>
+          <span class="line reveal-load" style="--d:1">Belajar robot AMR,</span>
+          <span class="line line--accent reveal-load" style="--d:2">dari ROS sampai lengan robot.</span>
+        </h1>
+        <p class="lead reveal-load" style="--d:3">Media ajar robot <abbr title="Autonomous Mobile Robot">AMR</abbr> dalam satu tempat: lima bab, lab virtual, video pembelajaran, laporan kegiatan, dan file sumber.</p>
+        <div class="cta reveal-load" style="--d:4">
+          <a class="btn" href="#bab">Mulai Belajar</a>
+          <a class="btn btn--ghost" href="#unduhan">Unduh File</a>
+        </div>
+        <dl class="stats reveal-load" style="--d:5">
+          <div><dt>Bab</dt><dd data-count="bab">5</dd></div>
+          <div><dt>Web bab aktif</dt><dd data-count="aktif">0</dd></div>
+          <div><dt>File unduhan</dt><dd data-count="file">0</dd></div>
+        </dl>
+      </div>
+      <div class="hero__art reveal-load" style="--d:2">
+        <img class="kura" src="assets/kura-bot.svg" alt="Kura-Bot, maskot robot kura-kura media ajar ini" width="620" height="420">
+        <span class="kura__shadow" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- 5 BAB -->
+    <section class="section" id="bab" aria-labelledby="bab-title">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <p class="eyebrow">JALUR BELAJAR</p>
+          <h2 id="bab-title">5 Bab Utama</h2>
+          <p class="section__lead">Ikuti dari Bab 1 sampai Bab 5. Bab yang sudah punya web bisa langsung dibuka.</p>
+        </div>
+        <div class="path">
+          <div class="path__track" aria-hidden="true"><span class="path__dot"></span></div>
+          <ol class="bab-list" id="babList"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAPORAN -->
+    <section class="section section--alt" id="laporan" aria-labelledby="laporan-title">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <p class="eyebrow">DOKUMENTASI</p>
+          <h2 id="laporan-title">Laporan Kegiatan Bantuan</h2>
+          <p class="section__lead">Foto, infografis, dan video kegiatan dari SMK Telkom Jakarta.</p>
+        </div>
+        <div class="filters reveal" role="group" aria-label="Saring laporan" id="laporanFilter"></div>
+        <div class="laporan-grid" id="laporanGrid"></div>
+      </div>
+    </section>
+
+    <!-- UNDUHAN -->
+    <section class="section" id="unduhan" aria-labelledby="unduhan-title">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <p class="eyebrow">FILE SUMBER</p>
+          <h2 id="unduhan-title">Unduh File</h2>
+          <p class="section__lead">Kode, modul, video, dan data untuk tiap bab.</p>
+        </div>
+        <div class="filters reveal" role="group" aria-label="Saring file per bab" id="fileFilter"></div>
+        <ul class="file-list reveal" id="fileList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <img src="assets/logo-smk-telkom.png" alt="SMK Telkom Jakarta" class="footer__logo" width="178" height="45">
+      <div>
+        <p><strong>Prodi TJKT · SMK Telkom Jakarta</strong></p>
+        <p class="muted">Media ajar robot AMR untuk siswa Teknik Jaringan Komputer dan Telekomunikasi.</p>
+      </div>
+      <nav class="footer__links" aria-label="Tautan bab" id="footerLinks"></nav>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

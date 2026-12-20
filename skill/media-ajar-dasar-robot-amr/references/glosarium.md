@@ -4,89 +4,59 @@ Definisi satu baris untuk istilah yang muncul di media. Dipakai sebagai bahan ba
 
 ## Robot dan navigasi
 - **AMR**: Autonomous Mobile Robot. Robot beroda yang menentukan jalannya sendiri.
-- **AGV**: Automated Guided Vehicle. Robot yang mengikuti jalur tetap (garis, magnet).
+- **AGV**: Automated Guided Vehicle. Robot yang mengikuti jalur tetap.
 - **SLAM**: membuat peta sambil menentukan posisi pada saat yang sama.
-- **gmapping**: program pembuat peta dari lidar dan odometri yang dipakai di robot kita.
-- **Peta (map)**: gambar denah ruangan; abu terang = kosong, hitam = tembok, teal = belum diketahui.
+- **Peta (map)**: gambar denah ruangan hasil SLAM.
 - **AMCL**: program lokalisasi yang menebak posisi robot di peta memakai partikel.
-- **Partikel**: satu "tebakan posisi" dalam AMCL; ribuan partikel dipakai sekaligus.
-- **Sebaran (spread)**: seberapa berkumpul partikel; kecil = sepakat, belum tentu benar.
+- **Partikel**: satu "tebakan posisi" dalam AMCL.
 - **Lokalisasi**: menentukan posisi robot di peta.
-- **Lokalisasi global**: menyebar partikel ke seluruh peta untuk mencari posisi dari nol.
 - **Costmap**: peta yang menandai daerah dekat halangan sebagai "mahal" agar robot menjauh.
-- **move_base**: program pengatur perjalanan yang menerima tujuan dan menghasilkan perintah gerak.
-- **Perencana global**: menggambar jalur lengkap dari posisi sekarang ke tujuan.
-- **Perencana lokal (DWA)**: memilih kecepatan sesaat untuk mengikuti jalur dan menghindari halangan.
+- **move_base**: paket pengatur perjalanan yang menerima tujuan dan menghasilkan perintah gerak.
+- **Perencana global / lokal**: jalur lengkap ke tujuan / kecepatan sesaat untuk mengikuti jalur dan menghindari halangan.
 - **Goal / tujuan**: titik dan arah yang dituju robot.
-- **Pin A / Pin B**: titik tujuan yang dipasang guru di peta untuk misi bolak-balik.
 
 ## Sensor dan aktuator
 - **Lidar**: sensor jarak berbasis laser yang berputar.
 - **Scan**: satu putaran penuh hasil ukur lidar.
 - **IMU**: modul berisi giroskop dan akselerometer.
-- **Giroskop**: mengukur kecepatan berputar.
-- **Akselerometer**: mengukur percepatan.
+- **Giroskop / Akselerometer**: mengukur kecepatan berputar / percepatan.
 - **Encoder**: penghitung putaran poros motor.
 - **Odometri**: perkiraan posisi dari putaran roda.
-- **Drift**: penyimpangan yang menumpuk pelan-pelan.
-- **Selip**: roda berputar tetapi robot tidak bergerak sejauh itu.
-- **Kamera kedalaman (depth)**: kamera yang memberi jarak untuk tiap titik gambar.
-- **Aktuator**: bagian yang menggerakkan sesuatu (motor, servo, buzzer, lampu).
-- **Roda mecanum**: roda dengan rol miring yang memungkinkan gerak menyamping.
-- **Servo**: motor kecil yang sudutnya bisa diatur, dipakai pada lengan robot.
+- **Bumper**: sakelar sentuh untuk mendeteksi benturan.
+- **Sensor fusion**: menggabungkan beberapa sensor untuk hasil yang lebih akurat dan andal.
+- **Persepsi**: mengubah data mentah sensor menjadi informasi yang berarti.
+- **Derau (noise)**: getaran acak pada data sensor.
+- **Drift**: penyimpangan yang pelan-pelan membesar.
+- **Aktuator**: bagian yang menghasilkan gerak (motor, servo).
+- **Motor DC / BLDC**: motor dengan sikat / tanpa sikat.
+- **Servo**: motor dengan sensor posisi dan kontrol bawaan; diatur sudutnya.
+- **Driver motor**: penguat daya yang mengalirkan arus besar ke motor.
+- **PWM**: mengatur daya rata-rata dengan menyala-mati sangat cepat.
+- **PID**: metode kontrol umpan balik yang menyesuaikan keluaran berdasarkan selisih dari target.
+- **Kinematika**: ilmu gerak (arah, kecepatan, posisi) tanpa menghitung gaya dan massa.
+- **Diferensial / Ackermann / mecanum**: jenis penggerak roda.
 
 ## ROS
-- **ROS**: kerangka kerja perangkat lunak robot; bukan sistem operasi.
-- **Node**: satu program kecil dengan satu tugas.
-- **Topic**: saluran bernama untuk pesan.
-- **Message**: isi pesan yang berjenis tetap.
-- **Publisher / subscriber**: pengirim / pembaca di sebuah topic.
-- **Master / roscore**: pengatur yang mempertemukan node.
-- **Service**: tanya-jawab sekali jalan antar node.
-- **Action**: tugas panjang yang bisa dipantau (mis. menuju tujuan).
-- **rosrun**: menjalankan satu node.
-- **roslaunch**: menjalankan banyak node sesuai berkas launch.
-- **Package (paket)**: folder berisi program, pengaturan, dan berkas launch yang saling terkait.
-- **Bringup**: kumpulan program dasar yang dinyalakan agar robot hidup (driver, sensor).
-- **`/cmd_vel`**: topic perintah kecepatan untuk menggerakkan robot.
-- **Frame**: sistem koordinat milik satu bagian robot.
-- **TF**: layanan yang mengatur hubungan antar frame.
-- **Melodic**: versi ROS 1 yang dipakai di robot kita.
+- **ROS**: kerangka kerja perangkat lunak robot (bukan sistem operasi).
+- **Master / roscore**: penghubung yang mempertemukan node; juga menjalankan parameter server dan rosout.
+- **Node**: satu program dengan satu tugas.
+- **Topic**: saluran bernama tempat pesan mengalir.
+- **Publisher / Subscriber**: node yang mengirim / membaca pesan di sebuah topic.
+- **Message**: isi pesan, selalu bertipe tetap.
+- **Service**: tanya-jawab sinkron (request dan response).
+- **Action**: tugas lama yang bisa dipantau dan dibatalkan (goal, feedback, result).
+- **Parameter server**: tempat menyimpan pengaturan yang bisa dibaca node.
+- **Launch file**: berkas XML yang menjalankan banyak node dan parameter sekaligus.
+- **Workspace (catkin)**: folder kerja proyek ROS 1; berisi `src`, `build`, `devel`.
+- **Package**: kumpulan berkas untuk satu fungsi; wajib punya `CMakeLists.txt` dan `package.xml`.
+- **catkin**: sistem build ROS 1.
+- **`/cmd_vel`**: topic perintah kecepatan (`geometry_msgs/Twist`).
+- **TF / frame**: sistem koordinat tiap bagian robot dan hubungan di antaranya.
+- **rosbag**: alat merekam dan memutar ulang data topic.
+- **RViz / Gazebo**: penampil data robot / simulator dunia dan robot.
+- **DDS**: perangkat lunak penghubung di ROS 2 yang menggantikan peran Master.
+- **EOL (end-of-life)**: masa dukungan resmi sudah berakhir.
 
-## Linux dan komputer
-- **Raspberry Pi**: komputer papan tunggal yang menjadi otak robot.
-- **Sistem operasi (OS)**: program induk yang mengatur perangkat keras.
-- **Linux**: keluarga sistem operasi bebas; Raspberry Pi OS dan Ubuntu termasuk di dalamnya.
-- **Terminal**: jendela untuk mengetik perintah.
-- **Prompt**: tulisan sebelum kursor di terminal yang memberi tahu pengguna dan lokasi.
-- **Host**: komputer fisik yang menjalankan Docker (di sini Raspberry Pi).
-- **sudo**: menjalankan perintah sebagai administrator.
-- **Service (systemd)**: program yang otomatis berjalan saat komputer menyala.
-- **Folder rumah (`~`)**: folder pribadi pengguna, `/home/pi` untuk pengguna `pi`.
-
-## Jaringan
-- **IP address**: alamat perangkat di jaringan.
-- **Router**: perangkat yang menghubungkan perangkat-perangkat dalam jaringan dan memberi alamat.
-- **DHCP**: cara router membagikan alamat IP secara otomatis.
-- **Port**: nomor "pintu" program di sebuah komputer.
-- **WiFi / LAN**: jaringan nirkabel / berkabel.
-- **Ping**: uji apakah perangkat lain terjangkau.
-- **NoMachine**: program yang menampilkan layar komputer lain (desktop jarak jauh).
-- **SSH**: sambungan terminal teks yang aman ke komputer lain.
-- **Remote desktop**: melihat dan mengendalikan layar komputer lain dari jauh.
-- **Client isolation**: pengaturan WiFi yang melarang perangkat saling berhubungan.
-
-## Docker
-- **Docker**: alat yang membungkus program beserta lingkungannya ke dalam container.
-- **Image**: cetakan atau paket dasar untuk membuat container.
-- **Container**: hasil menjalankan image; "kotak" tempat ROS berjalan.
-- **`docker exec`**: menjalankan perintah di dalam container yang sedang hidup.
-- **`docker cp`**: menyalin berkas antara host dan container.
-- **Volume**: folder yang dibagi agar data tidak hilang saat container dibuat ulang.
-- **`--net=host`**: container memakai jaringan host langsung.
-
-## Panel kontrol
-- **Panel / dashboard**: halaman web kontrol robot buatan sekolah (port 5000).
-- **Teleop**: mengendalikan robot dengan tombol secara langsung.
-- **Flask**: kerangka Python yang dipakai membuat server panel.
-- **API**: pintu program yang bisa dipanggil oleh program lain (di sini oleh halaman panel).
+## Docker (untuk simulasi)
+- **Image**: cetakan atau paket instalasi.
+- **Container**: satu "kotak" yang menjalankan image; terpisah dari sistem komputer.

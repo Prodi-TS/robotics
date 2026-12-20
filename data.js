@@ -107,11 +107,11 @@ window.FILES = [
   },
   /* ---------- Umum ---------- */
   {
-    nama: 'Skill Claude: Media Ajar Dasar Robot AMR (untuk guru membuat slide, modul, kuis, game)',
+    nama: 'Skill Claude: Media Ajar Dasar Robot AMR, umum (sensor, aktuator, ROS, simulasi TurtleBot3 di Docker)',
     bab: 'umum',
     jenis: 'SKILL',
-    ukuran: '29 KB',
-    versi: 'v1.0',
+    ukuran: '36 KB',
+    versi: 'v2.0',
     url: 'files/media-ajar-dasar-robot-amr.skill',
     lihat: 'https://github.com/Prodi-TS/robotics/tree/main/skill/media-ajar-dasar-robot-amr',
   },

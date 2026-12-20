@@ -21,3 +21,9 @@ Semua isi ada di `data.js`.
 
 Aturan warna, huruf, dan animasi ada di `DESIGN.md` (gaya Putih + Biru listrik, maskot Kura-Bot).
 Situs statis biasa (HTML, CSS, JavaScript), tanpa proses build.
+
+## Skill Claude untuk guru
+
+Folder `skill/media-ajar-dasar-robot-amr/` berisi isi skill Claude "Media Ajar Dasar Robot AMR" (SKILL.md dan 9 file referensi).
+Versi siap pasang ada di `files/media-ajar-dasar-robot-amr.skill` (file ZIP berisi folder yang sama). Kalau isi skill diubah,
+buat ulang file `.skill`: `cd skill && zip -r ../files/media-ajar-dasar-robot-amr.skill media-ajar-dasar-robot-amr`.

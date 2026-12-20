@@ -55,7 +55,7 @@ window.LAPORAN = [];
 /*
   File sumber yang bisa diunduh.
   bab: '01'–'05', atau 'umum'
-  jenis: label singkat (maks. 7 huruf), mis. 'ZIP' | 'PDF' | 'VIDEO' | 'GAMBAR' | 'PPTX' | 'GAME' | 'PANDUAN' | 'DATA' | 'KODE'
+  jenis: label singkat (maks. 7 huruf), mis. 'ZIP' | 'PDF' | 'VIDEO' | 'GAMBAR' | 'PPTX' | 'GAME' | 'PANDUAN' | 'SKILL' | 'DATA' | 'KODE'
   Tombol "Lihat" muncul otomatis untuk PDF, gambar, dan video. Untuk file lain (mis. ZIP),
   isi `lihat` dengan alamat yang bisa dibuka di browser, misalnya halaman repo GitHub-nya.
   Contoh:
@@ -104,6 +104,16 @@ window.FILES = [
     versi: 'v1.0',
     url: 'panduan/install-ubuntu-26-04.html',
     lihat: 'panduan/install-ubuntu-26-04.html',
+  },
+  /* ---------- Umum ---------- */
+  {
+    nama: 'Skill Claude: Media Ajar Dasar Robot AMR (untuk guru membuat slide, modul, kuis, game)',
+    bab: 'umum',
+    jenis: 'SKILL',
+    ukuran: '29 KB',
+    versi: 'v1.0',
+    url: 'files/media-ajar-dasar-robot-amr.skill',
+    lihat: 'https://github.com/Prodi-TS/robotics/tree/main/skill/media-ajar-dasar-robot-amr',
   },
   /* ---------- Bab 02 ---------- */
   {

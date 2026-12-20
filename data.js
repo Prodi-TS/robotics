@@ -134,12 +134,4 @@ window.FILES = [
     url: 'https://github.com/Prodi-TS/camvision/archive/refs/heads/main.zip',
     lihat: 'https://github.com/Prodi-TS/camvision',
   },
-  {
-    nama: 'Petunjuk memakai web Lab Maya Penglihatan Robot di sekolah Anda',
-    bab: '03',
-    jenis: 'PDF',
-    ukuran: '190 KB',
-    versi: 'v1.0',
-    url: 'files/petunjuk-lab-maya-penglihatan-robot.pdf',
-  },
 ];

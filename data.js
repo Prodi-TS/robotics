@@ -62,49 +62,6 @@ window.LAPORAN = [];
   { nama: 'Modul Bab 1 Embedded System', bab: '01', jenis: 'PDF', ukuran: '4 MB', versi: 'v1.0', url: 'files/modul-bab1.pdf' },
 */
 window.FILES = [
-  /* ---------- Bab 01 ---------- */
-  {
-    nama: 'Video pembelajaran: Fungsi Catu Daya pada Robot (3 menit)',
-    bab: '01',
-    jenis: 'VIDEO',
-    ukuran: '19 MB',
-    versi: 'v1.0',
-    url: 'files/video-fungsi-catu-daya-robot.mp4',
-  },
-  {
-    nama: 'Infografis Spesifikasi Teknis dan Standardisasi AMR',
-    bab: '01',
-    jenis: 'GAMBAR',
-    ukuran: '1,8 MB',
-    versi: 'v1.0',
-    url: 'files/infografis-spesifikasi-robot-amr.png',
-  },
-  {
-    nama: 'Slide Spesifikasi Robot AMR (PowerPoint, bisa diedit)',
-    bab: '01',
-    jenis: 'PPTX',
-    ukuran: '1,8 MB',
-    versi: 'v1.0',
-    url: 'files/spesifikasi-robot-amr-infografis.pptx',
-  },
-  {
-    nama: 'Game kuis: Differensiasi Sensor Robot (22 soal, 3 level)',
-    bab: '01',
-    jenis: 'GAME',
-    ukuran: '24 KB',
-    versi: 'v1.0',
-    url: 'games/differensiasi-sensor-robot.html',
-    lihat: 'games/differensiasi-sensor-robot.html',
-  },
-  {
-    nama: 'Panduan install Ubuntu 26.04 LTS untuk belajar ROS 2',
-    bab: '01',
-    jenis: 'PANDUAN',
-    ukuran: '21 KB',
-    versi: 'v1.0',
-    url: 'panduan/install-ubuntu-26-04.html',
-    lihat: 'panduan/install-ubuntu-26-04.html',
-  },
   /* ---------- Umum ---------- */
   {
     nama: 'Skill Claude: Media Ajar Dasar Robot AMR, umum (sensor, aktuator, ROS, simulasi TurtleBot3 di Docker)',
@@ -114,15 +71,6 @@ window.FILES = [
     versi: 'v2.0',
     url: 'files/media-ajar-dasar-robot-amr.skill',
     lihat: 'https://github.com/Prodi-TS/robotics/tree/main/skill/media-ajar-dasar-robot-amr',
-  },
-  /* ---------- Bab 02 ---------- */
-  {
-    nama: 'Slide Pengenalan Traditional Robot, AGV, dan AMR (PowerPoint)',
-    bab: '02',
-    jenis: 'PPTX',
-    ukuran: '12 MB',
-    versi: 'v1.0',
-    url: 'files/pengenalan-traditional-robot-agv-amr.pptx',
   },
   /* ---------- Bab 03 ---------- */
   {

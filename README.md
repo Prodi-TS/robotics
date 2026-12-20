@@ -14,8 +14,6 @@ Semua isi ada di `data.js`.
   File di atas 100 MB tidak bisa masuk repo GitHub; pakai tautan Google Drive atau GitHub Release.
   Video `.mp4` yang ditaruh di `files/` otomatis bisa diputar lewat tombol **Lihat**. Sebelum diunggah, jalankan
   `ffmpeg -i asli.mp4 -c copy -movflags +faststart baru.mp4` agar video langsung mulai diputar tanpa menunggu unduh penuh.
-- **Game dan panduan mandiri:** folder `games/` dan `panduan/` berisi halaman HTML yang berdiri sendiri (satu file,
-  tanpa tautan keluar). Daftarkan di `FILES` dengan `url` dan `lihat` yang sama-sama menunjuk ke file itu.
 
 ## Tampilan
 
